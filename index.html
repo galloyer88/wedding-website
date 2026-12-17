@@ -31,19 +31,33 @@ body{background:var(--cream);color:var(--text);font-family:'Jost',sans-serif;fon
 @keyframes nudge{0%,100%{transform:translateX(-50%) translateY(0);opacity:.5}50%{transform:translateX(-50%) translateY(7px);opacity:.15}}
 
 /* SCROLL SCENE — 4 photos: bride, groom slide in → original couple → final couple */
-.scene{position:relative;height:520vh}
+.scene{position:relative;height:420vh}
 .stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
-/* golden-hour backdrop behind the 3D dance */
-.stage-bg{position:absolute;inset:0;pointer-events:none;background:
+.stage-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 45%,#f0e4d0,var(--cream));pointer-events:none}
+.bg-word{position:absolute;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(60px,13vw,150px);color:var(--blush);opacity:.12;white-space:nowrap;user-select:none;pointer-events:none;transition:opacity .8s}
+.photo{position:absolute;will-change:transform,opacity}
+.photo img{display:block;object-fit:cover;box-shadow:0 28px 85px rgba(26,20,16,.2)}
+#bride-photo img,#groom-photo img{height:min(74vh,520px);width:auto;border-radius:46% 46% 10px 10px/34% 34% 10px 10px}
+#couple-photo img,#couple-final img{height:min(82vh,580px);width:auto;border-radius:14px}
+.caption{position:absolute;bottom:8vh;left:50%;transform:translateX(-50%);text-align:center;z-index:10;pointer-events:none;width:90vw}
+.caption p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(15px,2.5vw,24px);color:var(--deep);opacity:.5;transition:opacity .4s}
+.hearts{position:absolute;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+.h{position:absolute;opacity:0;animation:fh 3.2s ease-in forwards}
+@keyframes fh{0%{transform:translateY(0) scale(1);opacity:0}15%{opacity:.85}100%{transform:translateY(-150px) scale(.3);opacity:0}}
+
+/* 3D FIRST DANCE (bottom of page; code in js/dance3d.js, source in js/src/dance3d.js) */
+.dance-scene{position:relative;height:440vh;background:var(--deep)}
+.dance-stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.dance-bg{position:absolute;inset:0;pointer-events:none;background:
   radial-gradient(ellipse 60% 38% at 50% 78%,rgba(255,226,186,.9),rgba(255,226,186,0) 70%),
   linear-gradient(to bottom,#cfa58c 0%,#e2bd9f 38%,#f0d6bb 64%,#f6e7d4 100%)}
-.stage-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 85% 75% at 50% 55%,transparent 55%,rgba(74,46,34,.28))}
-.bg-word{position:absolute;top:22%;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(60px,13vw,150px);color:#fff4e6;opacity:.14;white-space:nowrap;user-select:none;pointer-events:none}
+.dance-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 85% 75% at 50% 55%,transparent 55%,rgba(74,46,34,.28))}
+.dance-word{position:absolute;top:22%;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(60px,13vw,150px);color:#fff4e6;opacity:.14;white-space:nowrap;user-select:none;pointer-events:none}
 #dance-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .dance-fallback{display:none;position:relative;height:min(82vh,580px);width:auto;border-radius:14px;box-shadow:0 28px 85px rgba(26,20,16,.2)}
-.stage.no-webgl .dance-fallback{display:block}
-.caption{position:absolute;bottom:3.5vh;left:50%;transform:translateX(-50%);text-align:center;z-index:10;pointer-events:none;width:90vw}
-.caption p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(17px,2.6vw,26px);color:var(--deep);opacity:.7;letter-spacing:.01em;text-shadow:0 1px 14px rgba(250,240,228,.9);transition:opacity .4s}
+.dance-stage.no-webgl .dance-fallback{display:block}
+.dance-caption{position:absolute;bottom:3.5vh;left:50%;transform:translateX(-50%);text-align:center;z-index:10;pointer-events:none;width:90vw}
+.dance-caption p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(17px,2.6vw,26px);color:var(--deep);opacity:.7;letter-spacing:.01em;text-shadow:0 1px 14px rgba(250,240,228,.9);transition:opacity .4s}
 
 /* CHÂTEAU PAGE (password protected) */
 .chateau-btn{display:block;width:fit-content;margin:1.1rem auto 0;border-color:var(--blush);color:var(--blush)}
@@ -136,7 +150,7 @@ body{background:var(--cream);color:var(--text);font-family:'Jost',sans-serif;fon
 /* RSVP */
 .rsvp-sec{padding:10vh 5vw;text-align:center;background:var(--deep)}
 .rsvp-sec h2{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,7vw,76px);font-weight:300;font-style:italic;color:var(--cream);margin-bottom:.8rem}
-.rsvp-sec .sub{font-size:13px;letter-spacing:.14em;color:var(--blush);margin-bottom:.6rem;opacity:.75}
+.rsvp-sec .sub{font-size:13px;letter-spacing:.14em;color:var(--blush);margin-bottom:2.2rem;opacity:.75}
 .rsvp-sec .sub2{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:var(--gold);margin-bottom:2.5rem}
 .rsvp-btn{display:inline-block;padding:16px 58px;border:1px solid var(--gold);color:var(--gold);font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.38em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:all .3s;background:transparent}
 .rsvp-btn:hover{background:var(--gold);color:var(--deep)}
@@ -245,13 +259,30 @@ footer a:hover{opacity:1}
   <div class="scroll-hint">scroll</div>
 </section>
 
-<!-- SCROLL SCENE: 3D first dance (code in js/dance3d.js, source in js/src/dance3d.js) -->
+<!-- SCROLL SCENE -->
 <section class="scene" id="scene">
   <div class="stage">
     <div class="stage-bg"></div>
     <div class="bg-word" id="bgw">together</div>
-    <canvas id="dance-canvas" aria-label="Laurel and Gaël dancing"></canvas>
-    <img class="dance-fallback" src="images/couple-celebrating.jpg" alt="Laurel & Gaël celebrating">
+
+    <!-- Phase 1: bride slides in from left -->
+    <div class="photo" id="bride-photo" style="opacity:0;transform:translate(-220px,0) scale(.82)">
+      <img src="images/bride.jpg" alt="Laurel">
+    </div>
+    <!-- Phase 1: groom slides in from right -->
+    <div class="photo" id="groom-photo" style="opacity:0;transform:translate(220px,0) scale(.82)">
+      <img src="images/groom.jpg" alt="Gaël">
+    </div>
+    <!-- Phase 2: original together couple photo -->
+    <div class="photo" id="couple-photo" style="opacity:0;transform:scale(.88)">
+      <img src="images/couple.jpg" alt="Laurel & Gaël">
+    </div>
+    <!-- Phase 3: joyful Mr & Mrs champagne photo -->
+    <div class="photo" id="couple-final" style="opacity:0;transform:scale(.88)">
+      <img src="images/couple-celebrating.jpg" alt="Laurel & Gaël celebrating">
+    </div>
+
+    <div class="hearts" id="hearts"></div>
     <div class="caption"><p id="cap">Two people. One extraordinary story.</p></div>
   </div>
 </section>
@@ -328,10 +359,20 @@ footer a:hover{opacity:1}
 <section class="rsvp-sec">
   <h2>Join Us</h2>
   <p class="sub">23–24 April 2027 &nbsp;·&nbsp; Bordeaux, France</p>
-  <p class="rsvp-deadline">RSVP by 1 January 2027</p>
   <button class="rsvp-btn" onclick="openModal()">RSVP Now</button>
   <button class="rsvp-btn gift-btn" onclick="showPage(event,'gifts-page')">Gifts</button>
   <button class="rsvp-btn chateau-btn" onclick="openChateau(event)">Château</button>
+</section>
+
+<!-- 3D FIRST DANCE -->
+<section class="dance-scene" id="dance-scene">
+  <div class="dance-stage">
+    <div class="dance-bg"></div>
+    <div class="dance-word" id="dance-bgw">together</div>
+    <canvas id="dance-canvas" aria-label="Laurel and Gaël dancing"></canvas>
+    <img class="dance-fallback" src="images/couple-celebrating.jpg" alt="Laurel &amp; Gaël celebrating">
+    <div class="dance-caption"><p id="dance-cap">Save us a dance…</p></div>
+  </div>
 </section>
 
 <!-- FOOTER -->
@@ -592,6 +633,45 @@ footer a:hover{opacity:1}
 
 <script src="js/dance3d.js" defer></script>
 <script>
+/* ── SCROLL: 4-phase animation ──
+   p1 0.00–0.28  bride + groom slide in
+   p2 0.28–0.48  solos fade out, original couple fades in
+   p3 0.48–0.70  original couple fades out, final couple fades in
+   p4 0.70–1.00  final couple zooms gently + hearts
+*/
+const scene=document.getElementById('scene'),brideP=document.getElementById('bride-photo'),groomP=document.getElementById('groom-photo'),coupleP=document.getElementById('couple-photo'),coupleFP=document.getElementById('couple-final'),bgw=document.getElementById('bgw'),cap=document.getElementById('cap'),heartsEl=document.getElementById('hearts');
+const captions=['Two people. One extraordinary story.','Two become one…','Together, always.','Mr & Mrs — forever. ♥'];
+let lastCap=-1,heartTimer=null;
+const ease=t=>t<.5?2*t*t:-1+(4-2*t)*t,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
+function setCaption(i){if(i===lastCap)return;lastCap=i;cap.style.opacity=0;setTimeout(()=>{cap.textContent=captions[i];cap.style.opacity=1;},300);}
+function spawnHeart(){const h=document.createElement('div');h.className='h';h.textContent=['♥','❤','♡','🥂'][Math.floor(Math.random()*4)];h.style.cssText=`left:${20+Math.random()*60}%;bottom:${8+Math.random()*40}%;font-size:${12+Math.random()*20}px;color:hsl(${335+Math.random()*25},55%,${65+Math.random()*12}%);animation-delay:${Math.random()*1.2}s`;heartsEl.appendChild(h);setTimeout(()=>h.remove(),4200);}
+
+function onScroll(){
+  const rect=scene.getBoundingClientRect(),total=scene.offsetHeight-window.innerHeight,s=clamp(-rect.top/total,0,1);
+  const p1=clamp(s/.28,0,1),p2=clamp((s-.28)/.20,0,1),p3=clamp((s-.48)/.22,0,1),p4=clamp((s-.70)/.30,0,1);
+  const e1=ease(p1),e2=ease(p2),e3=ease(p3),e4=ease(p4);
+
+  // Solos: slide in, then fade as original couple appears
+  const solo=e1*(1-e2);
+  brideP.style.opacity=solo; groomP.style.opacity=solo;
+  brideP.style.transform=`translate(${lerp(-220,0,e1)}px,0) scale(${lerp(.82,1,e1)})`;
+  groomP.style.transform=`translate(${lerp(220,0,e1)}px,0) scale(${lerp(.82,1,e1)})`;
+
+  // Original couple: fade in at p2, fade out at p3
+  coupleP.style.opacity=e2*(1-e3);
+  coupleP.style.transform=`scale(${lerp(.88,1,e2)})`;
+
+  // Final couple: fade in at p3, zoom at p4
+  coupleFP.style.opacity=e3;
+  coupleFP.style.transform=`scale(${lerp(.90,1+e4*.05,e3)})`;
+
+  bgw.style.opacity=Math.max(0,.12-e4*.1);
+  setCaption(s<.30?0:s<.50?1:s<.72?2:3);
+  if(p4>.2&&!heartTimer){heartTimer=setInterval(spawnHeart,520);}
+  else if(p4<=.2&&heartTimer){clearInterval(heartTimer);heartTimer=null;heartsEl.innerHTML='';}
+}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
 /* ── REAL PHOTOS PAGE ── */
 function showPage(e,id){
   e.preventDefault();
